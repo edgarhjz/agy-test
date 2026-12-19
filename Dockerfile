@@ -20,7 +20,7 @@ RUN pip install --no-cache-dir -r requirements-dev.txt
 COPY app/ ./app/
 COPY tests/ ./tests/
 
-RUN ruff check app tests && pytest -v
+RUN ruff check app tests && python -m pytest -v
 
 # --- Production Runtime Stage ---
 FROM base AS runtime
